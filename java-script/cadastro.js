@@ -3,8 +3,8 @@
 // 1. CONTROLO DAS ETAPAS
 // ==========================================
 
-let etapa = 1;
-const total = 5;
+let etapa = 1;//etapa 1 como ela muda so pode ser let
+const total = 5;//condt na etapa 5 porque nao importa o que eu faca `a so 5
 
 //aqui ficam as funcoes principais de o formulario e os botoes de avanca e regressa
 // ==========================================
@@ -57,7 +57,7 @@ const ultimaEscola = document.getElementById('ultimaEscola');//campo de última 
 
 
 // ==========================================
-// 6. DOCUMENTOS,a parte onde tem as variaveis respoonaveis poor recolher documentos dos alunos
+// 6. DOCUMENTOS,a parte onde tem as variaveis respoonaveis por recolher documentos dos alunos
 // ==========================================
 
 const docBi = document.getElementById('docBi');//campo de bi
@@ -83,7 +83,7 @@ jaEstudou.addEventListener('change', () => {
     campoAntigo.classList.toggle(
         'bloco-condicional--visivel',
         jaEstudou.value === 'sim'
-    );
+    );//a funcao para saber se o aluno ja estudou na escola
 
 });
 
@@ -92,12 +92,12 @@ jaEstudou.addEventListener('change', () => {
 // 9. VALIDAR OS CAMPOS DE CADA ETAPA
 // ==========================================
 
-function validarSecao(secao) {
+function validarSecao(secao) {//a funcao que nao me deixa avancar sem colocar a partes importantes
 
     const campos = secao.querySelectorAll(
-        'input, select, textarea'
+        'input, select, textarea'//aqui sao todas as variaveis e espacos que vou usar
     );
-
+//for - para constante campo dos campos
     for (const campo of campos) {
 
         // Os campos escondidos não precisam de validação
@@ -119,7 +119,8 @@ function validarSecao(secao) {
     return true;
 }
 
-
+console.log(validarSecao(secao).textContent'a minha funcao')
+/*
 // ==========================================
 // 10. ATUALIZAR A NAVEGAÇÃO E O PROGRESSO
 // ==========================================
@@ -346,3 +347,4 @@ form.addEventListener('submit', (e) => {
 // ==========================================
 
 atualizarProgresso(etapa);
+*/
