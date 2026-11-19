@@ -119,7 +119,6 @@ function validarSecao(secao) {//a funcao que nao me deixa avancar sem colocar a 
     return true;
 }
 
-console.log(validarSecao(secao).textContent'a minha funcao')
 /*
 // ==========================================
 // 10. ATUALIZAR A NAVEGAÇÃO E O PROGRESSO
