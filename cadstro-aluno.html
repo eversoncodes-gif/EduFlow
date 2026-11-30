@@ -160,6 +160,7 @@
           <div class="campo">
             <label for="jaEstudou" class="campo__label">Já estudou nesta escola?</label>
             <select id="jaEstudou" class="campo__input">
+              <option value="Wait">Selecionar...</option>
               <option value="nao">Não - Aluno novo</option>
               <option value="sim">Sim - Renovação</option>
             </select>
@@ -197,10 +198,10 @@
           <legend class="seccao__titulo">4. Documentos e Saúde</legend>
           <p class="campo__ajuda">Assinale o que já tem</p>
           <div class="checklist">
-            <label class="check"><input type="checkbox" id="docBi"> Cópia BI</label>
-            <label class="check"><input type="checkbox" id="docCertidao"> Certidão</label>
-            <label class="check"><input type="checkbox" id="docFotos"> 2 Fotos</label>
-            <label class="check"><input type="checkbox" id="docCertificado"> Certificado</label>
+            <label class="check"><input type="file" id="docBi"> Cópia BI</label>
+            <label class="check"><input type="file" id="docCertidao"> Certidão</label>
+            <label class="check"><input type="file" id="docFotos"> 2 Fotos</label>
+            <label class="check"><input type="file" id="docCertificado"> Certificado</label>
           </div>
           <div class="campo">
             <label for="endereco" class="campo__label">Bairro / Endereço</label>

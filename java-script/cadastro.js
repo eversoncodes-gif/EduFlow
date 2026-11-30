@@ -119,7 +119,7 @@ function validarSecao(secao) {//a funcao que nao me deixa avancar sem colocar a 
     return true;
 }
 
-/*
+
 // ==========================================
 // 10. ATUALIZAR A NAVEGAÇÃO E O PROGRESSO
 // ==========================================
@@ -154,7 +154,6 @@ function atualizarProgresso(n) {
     }
 
 }
-
 
 // ==========================================
 // 11. CONSTRUIR O RESUMO
@@ -346,4 +345,3 @@ form.addEventListener('submit', (e) => {
 // ==========================================
 
 atualizarProgresso(etapa);
-*/
