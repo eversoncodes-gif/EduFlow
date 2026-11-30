@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -7,7 +8,6 @@
     <meta name="author" content="Everson Anselmo Muianga">
     <meta name="description" content="A dashboard do EduFLow, aqui eles terao a base imicial do projecto, a parte administraiva">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,100 +21,84 @@
         <div class="dash"><span>EduFlow</span> - <span id="dash">Dashboard</span>
         </div>
       <header class="topo">
-              
-             <div class="logo">
-                 <h1>EduFlow</h1>
-                 <button class="menu-toggle">  ☰ </button>
+            <div class="logo">
+                <h1>EduFlow</h1>
+                <button class="menu-toggle">  ☰ </button>
             </div>
             <div class="acoes-topo">
-                 <button class="notificacao"><i class="fa-solid fa-bell"></i>
+                 <button class="notificacao" type="button"><i class="fa-solid fa-bell"></i>
                 <span class="badge">3</span></button>
             </div>
-            
-           <div class="usuario">
-             <i class="fa-solid fa-circle-user"></i>
-             <div class="dados-usuario">
-             <span>Funcionario Administrativo</span>
-             <small>Administrador</small>      
-               </div>
-               <i class="fa-solid fa-chevron-down"></i>
+           
+          <div class="usuario">
+            <i class="fa-solid fa-circle-user"></i>
+            <div class="dados-usuario">
+            <span>Funcionario Administrativo</span>
+            <small>Administrador</small>      
+              </div>
+              <i class="fa-solid fa-chevron-down"></i>
             </div>
-        
-          <!-- <div class="navegar">
-              <nav class="navegar no dashboard">
-                <a href="#Dashboard">Dash board</a>
-                <a href="#alunos">Alunos</a> 
-                <a href="#documentos">Documentos</a>
-                <a href="#pagamentos">Pagamentos</a>
-                <a href="" id="sair">Sair</a>
-               
-           </nav>
-         </div> -->
       </header>
-        <!-- ESTRUTURA PRINCIPAL -->
-       <div class="layout">
+
+      <!-- ESTRUTURA PRINCIPAL -->
+      <div class="layout">
           <!-- MENU LAteral -->
-           <aside class="sidebar">
-              
-            <nav class="menu">
-                <a href="#dashboard" class="menu-link">
+          <aside class="sidebar">
+             
+           <nav class="menu">
+               <a href="#dashboard" class="menu-link ativo">
+                 <i class="fa-solid fa-house"></i><span>Dashboard</span>
+               </a>
+               <a href="#alunos" class="menu-link">
+                  <i class="fa-solid fa-users"></i> <span>Alunos </span>
+               </a>
+               <a href="#documentos" class="menu-link">
+              <i class="fa-solid fa-file"></i> <span> Documentos</span>
+               </a>
+               <a href="#pagamentos" class="menu-link">
+                 <i class="fa-solid fa-credit-card"></i><span>Pagamentos</span> 
+               </a>
+               <a href="#relatorios" class="menu-link">
+                  <i class="fa-solid fa-chart-column"></i><span>Relatórios</span> 
+               </a>
+               <a href="#configuracoes" class="menu-link">
+                   <i class="fa-solid fa-gear"></i> <span>Configurações</span>
+               </a>
 
-                  <i class="fa-solid fa-house"></i><span>Dashboard</span>
-                </a>
-                <a href="#alunos" class="menu-link">
-                   <i class="fa-solid fa-users"></i> <span>Alunos </span>
-                </a>
-                <a href="#documentos" class="menu-link">
-               <i class="fa-solid fa-file"></i> <span> Documentos</span>
-                </a>
-                <a href="#pagamentos" class="menu-link">
-                  <i class="fa-solid fa-credit-card"></i><span>Pagamentos</span> 
-                </a>
-                <a href="#relatorios" class="menu-link">
+               <a href="login.html" class="menu-link sair" id="sair">
+                  <i class="mdi mdi-logout"></i> <span>Sair</span> 
+               </a>
 
-                   <i class="fa-solid fa-chart-column"></i><span>Relatórios</span> 
-                </a>
-                <a href="#configuracoes" class="menu-link">
-                    <i class="fa-solid fa-gear"></i> <span>Configurações</span>
-                </a>
+           </nav>
+          </aside>
 
-                <a href="login.html" class="menu-link sair" id="sair">
-                   <i class="mdi mdi-logout"></i> <span>Sair</span> 
-                </a>
-
-            </nav>
-           </aside>
-
-             <!-- Conteudo Principal -->
+            <!-- Conteudo Principal -->
         <main>
-            
+           
 
             <!-- DASHBOARD -->
-            <section id="dashboard" class="pagina">
+            <section id="dashboard" class="pagina pagina--ativa">
 
                 <div class="titulo-pagina">
                     <h2>Dashboard</h2> 
-                    <i class=""></i>
-
                     <p>
                         Bem-vindo ao EduFlow, sistema de gestão e cadastro estudantil.
                     </p>
                 </div>
 
-
                 <!-- CARDS DE RESUMO -->
                 <div class="cards-resumo">
-
+                    <!-- MELHORIA: cada card tem data-resumo, o backend depois preenche estes <strong> -->
                     <div class="card">
                        <div class="card-icone"><i class="fa-solid fa-users"></i></div><div class="card-info"><h3>Total de alunos</h3>
-                        <strong>1.250</strong>
+                        <strong id="resumo-alunos">1.250</strong>
                     <small>Alunos cadastrados</small></div> 
                     </div>
 
                     <div class="card">
                         <div class="card-icone"><i class="fa-solid fa-user-plus"></i></div>
-                        <div         class="card-info"><h3>Novos  alunos</h3>
-                         <strong>32</strong>
+                        <div class="card-info"><h3>Novos  alunos</h3>
+                         <strong id="resumo-novos">32</strong>
                          <small>Este mes</small>
                      </div>   
                     </div>
@@ -122,17 +106,17 @@
                     <div class="card">
                         <div class="card-icone"><i class="fa-solid fa-file"></i></div>
                         <div class="card-info"><h3>Documentos</h3>
-                        <strong>18</strong>
+                        <strong id="resumo-documentos">18</strong>
                         <small>Documentos enviados</small>
                       </div>
                     </div>
 
                     <div class="card">
                       <div class="card-icone"><i class="fa-solid fa-money-bill"></i>
-                       </div>    
+                      </div>    
                       <div class="card-info">
                           <h3>Pagamentos pendentes</h3>
-                          <strong>7</strong>
+                          <strong id="resumo-pagamentos">7</strong>
                           <small>Agurdando pagamento</small>
                         </div>    
                     </div>
@@ -141,21 +125,16 @@
 
             </section>
 
-
             <!-- ALUNOS -->
             <section id="alunos" class="pagina">
 
                 <div class="titulo-pagina">
-
                     <h2>Alunos</h2>
-
                     <p>
                         Consulte e faça a gestão dos alunos cadastrados.
                     </p>
-
                 </div>
                 <div class="acoes">
-                    <!-- <i class="fa-solid fa-plus"></i> -->
                      <div class="campo-pesquisa">
                         <input
                         type="search"
@@ -163,10 +142,9 @@
                         placeholder="Pesquisar aluno..."
                     ><i class="fa-solid fa-search"></i>
                     </div>
-                     <button onclick="abrirDocument()" id="adicionar-aluno">
+                     <button type="button" id="adicionar-aluno">
                         &plus; Adicionar aluno
                     </button>
-
                 </div>
 
                   <!-- TABELA DE ALUNOS -->
@@ -201,7 +179,6 @@
 
             </section>
 
-
             <!-- DOCUMENTOS -->
             <section id="documentos" class="pagina">
 
@@ -215,15 +192,13 @@
 
                 </div>
 
-
                 <div class="acoes">
 
-                    <button onclick="abrirDocument()" id="adicionar-documento">
+                    <button type="button" id="adicionar-documento">
                         &plus; Adicionar documento
                     </button>
 
                 </div>
-
 
                 <div class="documentos-lista">
                     <img src="imgEduFLow/text-editor.png" alt="Documento azul com uma caneta por cima">
@@ -235,17 +210,13 @@
                 </div>
 
             </section>
-    
-         </main>
+   
+        </main>
       </div>
 
        
-    <footer><p>&COPY;2026 EmbersTech</p>
-        <!-- <a href="http:////wa.me/258841222225?text=Ola%20gostaria%20de%20uma%20de%20ajuda%20com%20o%20cadastro" target="_blank" rel="noopener noreferrer" class="whats"><img src="imgEduFLow/whatsapp.png" alt="whatsapp icone with the get in touch ">
-</a>     -->
-    </footer>
+    <footer><p>&COPY;2026 EmbersTech</p></footer>
 
-    
+    <script src="java-script/dash-board.js" ></script>
 </body>
-  <script src="java-script/dash-board.js" ></script>
 </html>
