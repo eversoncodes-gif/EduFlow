@@ -209,7 +209,7 @@ h1,h2,legend{
 /* aqui a parte dos elemntos que o aluno tem, nesse caso os documentos que ele tem  */
 .checklist{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(2,1fr);
     gap:8px;
     font-size:14px;
     margin:8px 0;
@@ -236,6 +236,12 @@ h1,h2,legend{
 .bloco-condicional--visivel{
     display:block
 }
+
+/* Grid da secção 3 (bloco escola) fica consistente */
+.campo--escola .bloco-condicional {
+  margin-top: 10px;
+}
+
 
 .formulario__navegacao{
     display:flex;
@@ -276,13 +282,19 @@ h1,h2,legend{
     font-size:16px;
 }
 
-.resumo{
-    background:#f5f5fa;
-    padding:12px;
-    border-radius:8px;
-    font-size:13px;
-    margin:10px 0;
+/* Resumo na etapa 5 — pequena melhoria visual */
+.resumo strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--primary);
+  margin-bottom: 6px;
 }
+.resumo p {
+  margin: 2px 0;
+  color: var(--text);
+}
+
 
 .rodape{
     text-align:center;

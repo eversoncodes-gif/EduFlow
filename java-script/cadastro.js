@@ -1,347 +1,383 @@
+// ==========================================
+// 0. CATÁLOGO DE INSTITUIÇÕES
+//    Amanhã acrescentas mais aqui. O HTML/JS não muda.
+// ==========================================
+const INSTITUICOES = {
+  'escola-piloto': {
+    nome: 'Escola Secundária Piloto',
+    tipo: 'escola'
+  },
+  'centro-tecnico-piloto': {
+    nome: 'DONIV KCALB',
+    tipo: 'tecnico',
+    cursos: ['Electricidade', 'Carpintaria', 'Informática', 'Mecânica', 'Serralharia'],
+    horarios: ['Laboral (7h–15h)', 'Pós-laboral (17h–21h)', 'Fim de semana'],
+    duracoes: ['3 meses', '6 meses', '1 ano']
+  }
+};
 
 // ==========================================
 // 1. CONTROLO DAS ETAPAS
 // ==========================================
+let etapa = 1;
+const total = 5;
 
-let etapa = 1;//etapa 1 como ela muda so pode ser let
-const total = 5;//condt na etapa 5 porque nao importa o que eu faca `a so 5
-
-//aqui ficam as funcoes principais de o formulario e os botoes de avanca e regressa
 // ==========================================
 // 2. ELEMENTOS PRINCIPAIS
 // ==========================================
-
-const form = document.getElementById('formCadastro');//formulario de cadastro
-
-const btnProx = document.getElementById('btnProx');//botao de avancar
-const btnVoltar = document.getElementById('btnVoltar');//botao de regressar
-
-const jaEstudou = document.getElementById('jaEstudou');//campo de selecao de ja estudou util para saber untos fazem matriculas w quantos fazem cadastro
-const campoAntigo = document.getElementById('campoAntigo');//campo condicional que aparece quando o aluno ja estudou
-
-const resumo = document.getElementById('resumo');//campo que mostra o resumo do cadastro na ultima etapa
-
+const form         = document.getElementById('formCadastro');
+const btnProx      = document.getElementById('btnProx');
+const btnVoltar    = document.getElementById('btnVoltar');
+const resumo       = document.getElementById('resumo');
+const instituicao  = document.getElementById('instituicao');
 
 // ==========================================
 // 3. DADOS DO ALUNO
 // ==========================================
-
-const nome = document.getElementById('nome');//campo de nome
-const apelido = document.getElementById('apelido');//campo de apelido
-const nasc = document.getElementById('nasc');//campo de data de nascimento
-const sexo = document.getElementById('sexo');//campo de sexo
-const natural = document.getElementById('natural');//campo de naturalidade
-const bi = document.getElementById('bi');//campo de bilhete de identidade
-const nuit = document.getElementById('nuit');//campo de NUIT
-const classe = document.getElementById('classe');//campo de classe
-
+const nome      = document.getElementById('nome');
+const apelido   = document.getElementById('apelido');
+const nasc      = document.getElementById('nasc');
+const sexo      = document.getElementById('sexo');
+const natural   = document.getElementById('natural');
+const bi        = document.getElementById('bi');
+const nuit      = document.getElementById('nuit');
+const classe    = document.getElementById('classe');
+// NOVO: campos técnicos
+const curso     = document.getElementById('curso');
+const horario   = document.getElementById('horario');
+const duracao   = document.getElementById('duracao');
 
 // ==========================================
 // 4. DADOS DO ENCARREGADO
 // ==========================================
-
-const encNome = document.getElementById('encNome');//campo de nome do encarregado
-const parentesco = document.getElementById('parentesco');//campo de parentesco
-const encTel = document.getElementById('encTel');//campo de telefone do encarregado
-const encBi = document.getElementById('encBi');//campo de bilhete de identidade do encarregado
-const maeNome = document.getElementById('maeNome');//campo de nome da mãe
-
+const encNome     = document.getElementById('encNome');
+const parentesco  = document.getElementById('parentesco');
+const encTel      = document.getElementById('encTel');
+const encBi       = document.getElementById('encBi');
+const maeNome     = document.getElementById('maeNome');
 
 // ==========================================
 // 5. PERCURSO ESCOLAR
 // ==========================================
-
-const classeAntiga = document.getElementById('classeAntiga');//campo de classe antiga
-const turmaAntiga = document.getElementById('turmaAntiga');//campo de turma antiga
-const ultimaEscola = document.getElementById('ultimaEscola');//campo de última escola
-
+const jaEstudou      = document.getElementById('jaEstudou');
+const campoAntigo    = document.getElementById('campoAntigo');
+const classeAntiga   = document.getElementById('classeAntiga');
+const turmaAntiga    = document.getElementById('turmaAntiga');
+const ultimaEscola   = document.getElementById('ultimaEscola');
+// NOVO: campos técnicos
+const escolaridade   = document.getElementById('escolaridade');
+const experiencia    = document.getElementById('experiencia');
 
 // ==========================================
-// 6. DOCUMENTOS,a parte onde tem as variaveis respoonaveis por recolher documentos dos alunos
+// 6. DOCUMENTOS
 // ==========================================
-
-const docBi = document.getElementById('docBi');//campo de bi
-const docCertidao = document.getElementById('docCertidao');//campo de certidão
-const docFotos = document.getElementById('docFotos');//campo de fotos
-const docCertificado = document.getElementById('docCertificado');//campo de certificado
-
+const docBi          = document.getElementById('docBi');
+const docCertidao    = document.getElementById('docCertidao');
+const docFotos       = document.getElementById('docFotos');
+const docCertificado = document.getElementById('docCertificado');
 
 // ==========================================
 // 7. OUTRAS INFORMAÇÕES
 // ==========================================
-
-const endereco = document.getElementById('endereco');//campo de endereco
-const saude = document.getElementById('saude');//campo de saude
-const confirmo = document.getElementById('confirmo');//campo de confirmacao
+const endereco = document.getElementById('endereco');
+const saude    = document.getElementById('saude');
+const confirmo = document.getElementById('confirmo');
 
 // ==========================================
-// 8. PERCURSO ESCOLAR CONDICIONAL
+// 8. INSTITUIÇÃO — POPULAR, APLICAR TIPO, LER URL
 // ==========================================
 
+// 8.1. Popula o seletor com todas as instituições do catálogo
+Object.entries(INSTITUICOES).forEach(([id, inst]) => {
+  instituicao.append(new Option(inst.nome, id));
+});//COLOCAR UM NOVO ID PRA UMA NOVA instituicao, cada uma com seus criterios
+
+// 8.2. Aceita ?inst=centro-tecnico-piloto no URL
+const params  = new URLSearchParams(location.search);
+const instUrl = params.get('inst');
+if (instUrl && INSTITUICOES[instUrl]) {
+  instituicao.value = instUrl;
+}
+
+// 8.3. Preenche um <select> a partir de um array
+function preencherSelect(select, opcoes, placeholder) {
+  select.innerHTML = '';
+  select.append(new Option(placeholder, ''));
+  opcoes.forEach(o => select.append(new Option(o, o)));
+}
+
+// 8.4. Liga/desliga os campos conforme o tipo da instituição
+function aplicarInstituicao() {
+  const inst = INSTITUICOES[instituicao.value];
+  if (!inst) return;
+
+  document.body.dataset.tipo = inst.tipo;
+
+  // Desativa tudo o que é do outro modo (o validarSecao já ignora disabled)
+  document.querySelectorAll('.campo--escola input, .campo--escola select, .campo--escola textarea')
+    .forEach(el => { el.disabled = (inst.tipo !== 'escola'); });
+
+  document.querySelectorAll('.campo--tecnico input, .campo--tecnico select, .campo--tecnico textarea')
+    .forEach(el => { el.disabled = (inst.tipo !== 'tecnico'); });
+
+  // Se for técnico, preenche os selects com as opções daquela instituição
+  if (inst.tipo === 'tecnico') {
+    preencherSelect(curso,   inst.cursos,   'Escolher curso...');
+    preencherSelect(horario, inst.horarios, 'Escolher horário...');
+    preencherSelect(duracao, inst.duracoes, 'Escolher duração...');
+  }
+}
+
+// 8.5. Reage à mudança de instituição
+instituicao.addEventListener('change', aplicarInstituicao);
+
+// ==========================================
+// 9. PERCURSO ESCOLAR CONDICIONAL (modo escola)
+// ==========================================
 jaEstudou.addEventListener('change', () => {
-
-    campoAntigo.classList.toggle(
-        'bloco-condicional--visivel',
-        jaEstudou.value === 'sim'
-    );//a funcao para saber se o aluno ja estudou na escola
-
+  campoAntigo.classList.toggle(
+    'bloco-condicional--visivel',
+    jaEstudou.value === 'sim'
+  );
 });
 
-
 // ==========================================
-// 9. VALIDAR OS CAMPOS DE CADA ETAPA
+// 10. VALIDAR OS CAMPOS DE CADA ETAPA
 // ==========================================
+function validarSecao(secao) {
+  const campos = secao.querySelectorAll('input, select, textarea');
 
-function validarSecao(secao) {//a funcao que nao me deixa avancar sem colocar a partes importantes
+  for (const campo of campos) {
+    // Campos desativados não são validados
+    if (campo.disabled) continue;
 
-    const campos = secao.querySelectorAll(
-        'input, select, textarea'//aqui sao todas as variaveis e espacos que vou usar
-    );
-//for - para constante campo dos campos
-    for (const campo of campos) {
-
-        // Os campos escondidos não precisam de validação
-        if (campo.disabled) continue;
-
-        // Ignorar campos escondidos por condições
-        if (campo.closest('.bloco-condicional') &&
-            !campo.closest('.bloco-condicional--visivel')) {
-            continue;
-        }
-
-        if (!campo.checkValidity()) {
-            campo.reportValidity();
-            return false;
-        }
-
+    // Campos dentro de blocos condicionais escondidos também não
+    const blocoCond = campo.closest('.bloco-condicional');
+    if (blocoCond && !blocoCond.classList.contains('bloco-condicional--visivel')) {
+      continue;
     }
 
-    return true;
+    if (!campo.checkValidity()) {
+      campo.reportValidity();
+      return false;
+    }
+  }
+  return true;
 }
 
-
 // ==========================================
-// 10. ATUALIZAR A NAVEGAÇÃO E O PROGRESSO
+// 11. ATUALIZAR NAVEGAÇÃO E PROGRESSO
 // ==========================================
-
 function atualizarProgresso(n) {
+  document.querySelectorAll('.seccao').forEach(s => s.classList.remove('seccao--ativa'));
+  document.getElementById('s' + n).classList.add('seccao--ativa');
 
-    // Esconder todas as secções
-    document.querySelectorAll('.seccao').forEach(secao => {
-        secao.classList.remove('seccao--ativa');
-    });
+  document.querySelectorAll('.progresso__item').forEach((item, i) => {
+    item.classList.toggle('progresso__item--ativo', i < n);
+  });
 
-    // Mostrar a secção atual
-    document.getElementById('s' + n).classList.add('seccao--ativa');
+  btnVoltar.style.display = (n === 1)     ? 'none'  : 'block';
+  btnProx.style.display   = (n === total) ? 'none'  : 'block';
 
-    // Atualizar barra de progresso
-    document.querySelectorAll('.progresso__item').forEach((item, i) => {
-
-        item.classList.toggle(
-            'progresso__item--ativo',
-            i < n
-        );
-
-    });
-
-    // Controlar botões
-    btnVoltar.style.display = n === 1 ? 'none' : 'block';
-    btnProx.style.display = n === total ? 'none' : 'block';
-
-    // Mostrar resumo na última etapa
-    if (n === total) {
-        atualizarResumo();
-    }
-
+  if (n === total) atualizarResumo();
 }
 
 // ==========================================
-// 11. CONSTRUIR O RESUMO
+// 12. CONSTRUIR O RESUMO (adapta-se ao tipo)
 // ==========================================
-
 function atualizarResumo() {
+  resumo.textContent = '';
 
-    // Limpar o resumo anterior
-    resumo.textContent = '';
+  const inst = INSTUICOES_LOOKUP();
+  function INSTUICOES_LOOKUP() { return INSTITUICOES[instituicao.value]; }
 
-    const titulo = document.createElement('strong');
+  const titulo = document.createElement('strong');
+  titulo.textContent = nome.value || '(sem nome)';
 
-    titulo.textContent = nome.value || '(sem nome)';
+  const linhaCandidatura = document.createElement('p');
+  if (inst.tipo === 'escola') {
+    linhaCandidatura.textContent =
+      `Instituição: ${inst.nome} | Classe pretendida: ${classe.value || '—'}`;
+  } else {
+    linhaCandidatura.textContent =
+      `Instituição: ${inst.nome} | Curso: ${curso.value || '—'} | Horário: ${horario.value || '—'} | Duração: ${duracao.value || '—'}`;
+  }
 
-    const informacao = document.createElement('p');
+  const linhaContacto = document.createElement('p');
+  linhaContacto.textContent =
+    `Encarregado: ${encNome.value || '—'} | Telefone: ${encTel.value || '—'}`;
 
-    informacao.textContent =
-        `Classe: ${classe.value || 'Não selecionada'}
-         | Encarregado: ${encNome.value}
-         | Telefone: ${encTel.value}`;
-
-    resumo.append(titulo, informacao);
-
+  resumo.append(titulo, linhaCandidatura, linhaContacto);
 }
 
-
 // ==========================================
-// 12. BOTÃO PRÓXIMO
+// 13. BOTÃO PRÓXIMO
 // ==========================================
-
 btnProx.addEventListener('click', () => {
+  const seccaoAtual = document.getElementById('s' + etapa);
+  if (!validarSecao(seccaoAtual)) return;
 
-    const seccaoAtual = document.getElementById('s' + etapa);
-
-    if (!validarSecao(seccaoAtual)) {
-        return;
-    }
-
-    if (etapa < total) {
-
-        etapa++;
-
-        atualizarProgresso(etapa);
-
-    }
-
+  if (etapa < total) {
+    etapa++;
+    atualizarProgresso(etapa);
+  }
 });
 
-
 // ==========================================
-// 13. BOTÃO VOLTAR
+// 14. BOTÃO VOLTAR
 // ==========================================
-
 btnVoltar.addEventListener('click', () => {
-
-    if (etapa > 1) {
-
-        etapa--;
-
-        atualizarProgresso(etapa);
-
-    }
-
+  if (etapa > 1) {
+    etapa--;
+    atualizarProgresso(etapa);
+  }
 });
 
-
 // ==========================================
-// 14. RECOLHER E ORGANIZAR OS DADOS
+// 15. RECOLHER DADOS
 // ==========================================
-
 function recolherDados() {
+  const instId = instituicao.value;
+  const inst   = INSTITUICOES[instId];
 
-    return {
+  // Dados comuns ao aluno
+  const aluno = {
+    nome: nome.value.trim(),
+    apelido: apelido.value.trim(),
+    nascimento: nasc.value,
+    sexo: sexo.value,
+    naturalidade: natural.value.trim(),
+    bi: bi.value.trim(),
+    nuit: nuit.value.trim()
+  };
 
-        id: Date.now(),
+  // O que se candidata — muda conforme o tipo
+  const candidatura = (inst.tipo === 'escola')
+    ? { tipo: 'classe', classePretendida: classe.value }
+    : { tipo: 'curso', curso: curso.value, horario: horario.value, duracao: duracao.value };
 
-        // Dados do aluno
-        aluno: {
-            nome: nome.value.trim(),
-            apelido: apelido.value.trim(),
-            nascimento: nasc.value,
-            sexo: sexo.value,
-            naturalidade: natural.value.trim(),
-            bi: bi.value.trim(),
-            nuit: nuit.value.trim(),
-            classePretendida: classe.value
-        },
+  // Percurso — também muda
+  const percurso = (inst.tipo === 'escola')
+    ? {
+        jaEstudou: jaEstudou.value,
+        classeAnterior: jaEstudou.value === 'sim' ? classeAntiga.value : '',
+        turmaAnterior:  jaEstudou.value === 'sim' ? turmaAntiga.value.trim() : '',
+        ultimaEscola:   ultimaEscola.value.trim()
+      }
+    : {
+        escolaridade:   escolaridade.value,
+        experiencia:    experiencia.value.trim(),
+        ultimaEscola:   ultimaEscola.value.trim()
+      };
 
-        // Dados do encarregado
-        encarregado: {
-            nome: encNome.value.trim(),
-            parentesco: parentesco.value,
-            telefone: encTel.value.trim(),
-            bi: encBi.value.trim(),
-            nomeMae: maeNome.value.trim()
-        },
+  return {
+    id: Date.now(),
 
-        // Percurso escolar
-        percurso: {
-            jaEstudou: jaEstudou.value,
-            classeAnterior: jaEstudou.value === 'sim' ? classeAntiga.value : '',
-            turmaAnterior: jaEstudou.value === 'sim' ? turmaAntiga.value.trim() : '',
-            ultimaEscola: ultimaEscola.value.trim()
-        },
+    // NOVO: objeto instituição
+    instituicao: {
+      id:   instId,
+      nome: inst.nome,
+      tipo: inst.tipo       // 'escola' | 'tecnico'
+    },
 
-        // Documentos assinalados
-        documentos: {
-            bi: docBi.checked,
-            certidao: docCertidao.checked,
-            fotografias: docFotos.checked,
-            certificado: docCertificado.checked
-        },
+    aluno,
+    candidatura,            // NOVO: onde antes estava a classe dentro de aluno
 
-        // Outras informações
-        outrasInformacoes: {
-            endereco: endereco.value.trim(),
-            saude: saude.value.trim()
-        },
+    encarregado: {
+      nome: encNome.value.trim(),
+      parentesco: parentesco.value,
+      telefone: encTel.value.trim(),
+      bi: encBi.value.trim(),
+      nomeMae: maeNome.value.trim()
+    },
 
-        origem: 'Online',
-        estado: 'Pendente',
-        data: new Date().toLocaleString('pt-MZ')
+    percurso,
 
-    };
+    documentos: {
+      bi:          docBi.files.length > 0,
+      certidao:    docCertidao.files.length > 0,
+      fotografias: docFotos.files.length > 0,
+      certificado: docCertificado.files.length > 0
+    },
 
+    outrasInformacoes: {
+      endereco: endereco.value.trim(),
+      saude:    saude.value.trim()
+    },
+
+    origem: 'Online',
+    estado: 'Pendente',
+    data: new Date().toLocaleString('pt-MZ')
+  };
 }
 
-
 // ==========================================
-// 15. ENVIAR PRÉ-MATRÍCULA
+// 16. ENVIAR PRÉ-MATRÍCULA
+//    Valida TODAS as secções (importante porque o utilizador pode trocar
+//    de instituição a meio e deixar uma secção anterior incompleta).
 // ==========================================
-
 form.addEventListener('submit', (e) => {
+  e.preventDefault();
 
-    e.preventDefault();
-
-    // Confirmar que a última etapa está válida
-    const ultimaSecao = document.getElementById('s5');
-
-    if (!validarSecao(ultimaSecao)) {
-        return;
+  for (let i = 1; i <= total; i++) {
+    const s = document.getElementById('s' + i);
+    if (!validarSecao(s)) {
+      etapa = i;
+      atualizarProgresso(etapa);
+      return;
     }
+  }
 
-    // Recolher os dados
-    const dados = recolherDados();
+  const dados = recolherDados();
 
-    // Ler os registos existentes
-    let lista;
+  let lista;
+  try {
+    lista = JSON.parse(localStorage.getItem('eduflow') || '[]');
+    if (!Array.isArray(lista)) lista = [];
+  } catch (erro) {
+    alert('Não foi possível ler os registos guardados.');
+    return;
+  }
 
-    try {
+  lista.push(dados);
 
-        lista = JSON.parse(localStorage.getItem('eduflow') || '[]');
+  try {
+    localStorage.setItem('eduflow', JSON.stringify(lista));
+  } catch (erro) {
+    alert('Não foi possível guardar o cadastro neste navegador.');
+    return;
+  }
 
-        if (!Array.isArray(lista)) {
-            lista = [];
-        }
-
-    } catch (erro) {
-
-        alert('Não foi possível ler os registos guardados.');
-        return;
-
-    }
-
-    // Adicionar o novo cadastro
-    lista.push(dados);
-
-    // Guardar no navegador
-    try {
-
-        localStorage.setItem('eduflow', JSON.stringify(lista));
-
-    } catch (erro) {
-
-        alert('Não foi possível guardar o cadastro neste navegador.');
-        return;
-
-    }
-
-    alert('Pré-matrícula registada no protótipo!');
-
-    window.location.href = 'dashboard.html';
-
+  alert('Pré-matrícula registada no protótipo!');
+  window.location.href = 'dashboard.html';
 });
 
-
 // ==========================================
-// 16. ESTADO INICIAL
+// 17. ESTADO INICIAL
 // ==========================================
-
+aplicarInstituicao();
 atualizarProgresso(etapa);
+```
+
+---
+
+Como testar rapidamente
+
+1. Abre cadastro.html → aparece Escola Secundária Piloto e os campos de classe.
+2. Muda para Centro Técnico Piloto → os campos de classe desaparecem, aparecem curso/horário/duração já populados.
+3. No URL, cadastro.html?inst=centro-tecnico-piloto → começa logo em modo técnico (útil para o centro partilhar o link).
+4. Preenche, avança até à etapa 5 → o resumo mostra o formato correto.
+5. Submete → grava em localStorage.eduflow um objeto com instituicao.tipo, candidatura.tipo e percurso no formato certo.
+
+O que o dashboard precisa de saber depois
+
+No dash-board.js, ao listar cadastros:
+
+```
+const lista = JSON.parse(localStorage.getItem('eduflow') || '[]');
+lista.forEach(d => {
+  const alvo = d.candidatura.tipo === 'escola'
+    ? d.candidatura.classePretendida          // "8ª Classe"
+    : `${d.candidatura.curso} (${d.candidatura.duracao})`;  // "Electricidade (6 meses)"
+  // usa d.instituicao.nome, alvo, d.aluno.nome, etc.
+});
