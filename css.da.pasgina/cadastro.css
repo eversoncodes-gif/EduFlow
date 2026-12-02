@@ -124,7 +124,8 @@ h1,h2,legend{
  @keyframes fade{
     from{
         opacity:0;
-        transform:translateY(8px)}to{opacity:1;
+        transform:translateY(8px);}
+        to{opacity:1;
             transform:translateY(0)};
         } 
 
@@ -209,7 +210,7 @@ h1,h2,legend{
 /* aqui a parte dos elemntos que o aluno tem, nesse caso os documentos que ele tem  */
 .checklist{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(2,1fr);
     gap:8px;
     font-size:14px;
     margin:8px 0;

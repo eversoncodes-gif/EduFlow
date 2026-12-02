@@ -267,15 +267,24 @@ function recolherDados() {
             certificado: docCertificado.checked
         },
 
+/*
+        //As instituicoes que farao login
+        instituicao:{
+
+
+        },*/
+
+
         // Outras informações
         outrasInformacoes: {
             endereco: endereco.value.trim(),
             saude: saude.value.trim()
         },
-
+        
         origem: 'Online',
         estado: 'Pendente',
-        data: new Date().toLocaleString('pt-MZ')
+        data: new Date().toLocaleString('pt-MZ'),
+
 
     };
 
