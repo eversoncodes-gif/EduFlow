@@ -1,5 +1,4 @@
 
-
 :root{
     --primary-color:#4a44a4;
     --secondary-color:#6c63FF;
@@ -46,8 +45,8 @@ font-family: var(--font-heading);
 }
 
 #dash{
-   font-weight: 300;
-   color: var(--main-text);
+  font-weight: 300;
+  color: var(--main-text);
 
 }
 
@@ -107,7 +106,7 @@ transition: 0.2s ease-in;
      cursor: pointer;
      transform: translateY(3px);
      
-     /* padding: 8px 3px 4px; */
+    /* padding: 8px 3px 4px; */
 }
 
 /* aqui sao as accoes do topo, aquelas que estao na direita */
@@ -121,7 +120,6 @@ transition: 0.2s ease-in;
     
 }
 
-
 .notificacao{
 position: relative;
 display: flex;
@@ -133,9 +131,6 @@ color: var(--card);
 font-size: 22px;
 cursor: pointer;
 padding: 8px;
-    /* background-color: var(--primary-color);
-   border: none; 
-   color: var(--card); */
 }
 
 .badge{
@@ -152,11 +147,6 @@ padding: 8px;
     justify-content: center;
     font-size: 12px;
 }
-/* .notificao span{
-    /* border-radius: 33px;
-    background-color: red;
-    color: var(--card); */
-
 
 /* aqui e o utilizador */
 
@@ -165,10 +155,7 @@ flex: 2;
 display: grid;
 grid-template-columns: auto 1fr auto;
 align-items:center;
-/* justify-content:space-between; */
 gap: 12px;
-/* margin-right:3%; */
-/* border: #00BB94 solid 3px; */
 }
 /* icone do utilizador */
 .usuario > i:first-child{
@@ -198,24 +185,19 @@ line-height: 1.4;
 }
 /* aqui e o layout da pagina */
 .layout{
-/* border: solid red 2px; */
  display: flex;
  align-items: center;
  justify-content: space-between;
  gap: 17px;
  width: 100%;
- /* box-shadow: -4px 12px 22px rgba(0,0,0,0.62) ; */
 }
 
-
 .sidebar{
-     margin-left: 1%;
+    margin-left: 1%;
     flex: 1;
-    /* border: 2px solid blue;    */
     height: 100vh;
     background-color:var(--card);
 }
-
 
 .menu{
 padding: 25px 15px;
@@ -235,25 +217,20 @@ text-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
-    /* border: solid green 2px; */
-    /* text-align: end; */
-        font-size: 20px;
+    font-size: 20px;
     color:var(--main-text);
-    /* margin-right: 2px; */
 }
-/* .menu-link i:hover{
+/* MELHORIA: o icone acompanha a cor do texto no hover e no ativo */
+.menu-link:hover i,
+.menu-link.ativo i{
     color: var(--card);
-} */
+}
 
 .menu-link{
     display:flex;
     align-items: center;
     gap: 24px;
-
-    /* border: solid 2px var(--primary-color); */
     font-size:  20px;
-/* text-align: center; */
-/* gap: 10px; */
 width: 100%;
 text-decoration: none;
 font-family: var(--font-main);
@@ -264,14 +241,9 @@ padding: 12px 16px;
 }
 
 #sair{
-    /* background-color: var(--error); */
     color: var(--main-text);
-    /* border: none; */
-    /* text-align: center; */
-    /* padding: 10px; */
     border-radius: 5px;
     font-family: var(--font-heading);
-    /* font-size: 16px; */
     transition: 0.3s ease-in;
 }
 #sair:hover{
@@ -284,23 +256,30 @@ padding: 12px 16px;
 
 }
 
+/* MELHORIA: realce do link da pagina actual */
+.menu-link.ativo{
+    background-color: var(--primary-color);
+    color: var(--card);
+}
 
 main{
     flex: 4;
-    /* border: solid 4px grey; */
     height: 100vh;
     margin-right: 1%;
     width: 100%;
 }
 
+/* MELHORIA: so uma pagina visivel de cada vez.
+   O JS alterna a classe pagina--ativa conforme o clique no menu. */
 .pagina{
-    display: grid;
+    display: none;
     padding: 20px;
-    /* border: 2px solid red; */
+}
+.pagina--ativa{
+    display: grid;
 }
 
 .titulo-pagina{
-/* border: 3px solid black; */
 color: var(--main-text);
 font-family: var(--font-main);
 padding: 12px;
@@ -313,8 +292,6 @@ padding: 12px;
 display: grid;
 grid-template-columns: repeat(4,1fr);
 gap: 15px;
-/* align-items: center;
-justify-content:space-between; */
 
 }
 .card{
@@ -334,7 +311,6 @@ justify-content:space-between; */
 
 /* aqui a parte do card que tem o icone */
 .card-icone{
-    /* border: solid 2px blue; */
     width: 55px;
     height: 55px;
     display: flex;
@@ -357,7 +333,9 @@ justify-content:space-between; */
     color: rgba(108, 108, 232, 0.84);
 }
 
-.card-icone.fa-money-bill{
+/* CORRECAO: faltava o espaco antes do .fa-money-bill
+   (`.card-icone.fa-money-bill` procurava os dois no MESMO elemento e nunca aplicava) */
+.card-icone .fa-money-bill{
     color: gold;
 }
 
@@ -388,13 +366,11 @@ justify-content:space-between; */
 }
 
 
-
 /* aqui e a parte dos alunos  */
 
 #alunos{
     display: grid;
     grid-template-columns: repeat(2,1fr);
-    /* border: 3px solid blue; */
     background-color: var(--card);
     gap: 30px;
     box-shadow: -2px 4px 8px var(--card);
@@ -402,23 +378,12 @@ justify-content:space-between; */
     
 }
 
-/* aqui e o titulo da parte os alunos */
-
-#alunos .titulo-pagina{
-    /* border: solid 3px greenyellow; */
-}
-
-
-
-
-/*  aqui e a tabela dentro dos alunos */
-
+/*  a tabela dentro dos alunos */
 #alunos > .tabela-container:nth-child(3){
-     grid-column:span 2; /*aqui era suposto espandir a tabela duas vezes mais que as outras areas */
+     grid-column:span 2;
 }
 
 /* aqui a parte das tabelas  */
-/* Estrutura exterior da tabela */
 .tabela-container{
 width: 100%;
 overflow-x: auto;
@@ -427,15 +392,11 @@ border: 1px solid #e8e8ef;
 border-radius: 12px;
 }
 
-/* Tabela */
 .tabela-container table{
      width: 100%;
      border-collapse: collapse;
      border-spacing: 0;
      text-align: left;
-     /* border-color: #E17055; */
- /* border: 1px solid grey; */
- /* padding:22px; */
  }
 /* Cabecalho */
 
@@ -444,7 +405,8 @@ border-radius: 12px;
     background-color: #f5f5fa;
     color: var(--main-text);
     font-family: var(--font-heading);
-    font: size 13px;
+    /* CORRECAO: era `font: size 13px;` (propriedade invalida) */
+    font-size: 13px;
     font-weight: 600;
     text-align: center;
     white-space: nowrap;
@@ -452,11 +414,11 @@ border-radius: 12px;
 
 /* celulas */
 .tabela-container table td{
-   padding: 15px 18px;
-   color: var(--main-text);
-   font-size: 14px;
-   text-align: center;
-   border-bottom: 1px solid #eeeeF3;
+  padding: 15px 18px;
+  color: var(--main-text);
+  font-size: 14px;
+  text-align: center;
+  border-bottom: 1px solid #eeeeF3;
 }
 
 /* Ultima linha sem separador */
@@ -493,11 +455,10 @@ border-radius: 12px;
 }
 
 .inativo{
- color: var(--error);
+color: var(--error);
 background-color: #fde8e7;
 
 }
-
 
 /* aqui sao mesmo os icones de editar,visualiizar e excluir da tabela */
 .acoes-tabela{
@@ -505,7 +466,6 @@ background-color: #fde8e7;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    /* border: 3px solid #00BB94; */
 }
 .acoes-tabela button i{
     font-size: 20px;
@@ -545,8 +505,6 @@ background-color: #fde8e7;
     border: 2px solid var(--primary-color);
     display: flex;
     align-items: center;
-    /* justify-content: center; */
-    /* gap: 12px; */
     width: 50%;
     height: 42px;
     background-color: var(--card);
@@ -559,45 +517,27 @@ background-color: #fde8e7;
     font-size: 16px;
 }
 
-/* #alunos .acoes{
-    border: 3px solid black;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-} */
-
 /* aqui sao as funcoes de pesquisa e adiconar  */
 .acoes{
     display: flex;
     align-items: center;
     justify-content:flex-end;
-    /* border: 3px solid gray; */
     width: 100%;
     gap: 25px;
     
 }
-/* .acoes i{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--secondary-color);
-    font-size: 20px;
-} */
 
 #pesquisar-aluno{
  height: 100%;
  width: 100%;
  padding:0  10px;
- color: var(--main-text);
- font-family: var(--font-heading);
+ font-family: var(--font-main);
  border-radius: 8px;
  font-size: 14px;
  border: none;
  outline: none;
 color: var(--main-text);
 background: transparent;
-font-family: var(--font-main);
  
 }
 
@@ -615,62 +555,21 @@ font-family: var(--font-main);
     font-family: var(--font-heading);
     cursor: pointer;
     font-size: 14px;
-    /* margin-right: 13px; */
-    /* height: 2.3rem; */
-    /* background-color: var(--secondary-color);
-    border: none;
-    color: var(--card);
-    font-family: var(--font-heading); 
-    padding: 15px;
-    border-radius: 8px;
-     font-size: 10px;
-transition: 0.3s ease-in;     */
 }
 
 #adicionar-aluno:hover{
     background-color:var(--primary-color);
-    transform: tranlateY(-2px);
+    /* CORRECAO: era `tranlateY` (typo, o efeito nunca aplicava) */
+    transform: translateY(-2px);
     cursor: pointer;
 }
-/* aqui sao as acoes mais fechadas  */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* aqui sao os documentos */
 #documentos{
     background-color: var(--card);
-    /* border: 3px black solid; */
     display: grid;
     grid-template-columns: repeat(2,1fr);
     margin-top: 3%;
-    /* box-shadow: 2px 6px 12px rgba(0,0,0,0.5 ); */
     border-radius: 20px;
 }
 #documentos h2{
@@ -695,10 +594,7 @@ color: var(--text);
   height: 360px;
 }
 
-/* aqui e a parte do  botao adicionar documentos */
 #adicionar-documento{
-    /* justify-content: end;
-    padding: 20px; */
     width: 50%;
     background-color: var(--secondary-color);
     color: var(--card);
@@ -716,23 +612,10 @@ color: var(--text);
     cursor:pointer;
 }
 
-/* .documentos-lista img{
-    background-color: var(--fundo);
-    padding: 22px;
-    border-radius: 30px;
-} */
-
 #documentos> .documentos-lista:nth-child(3){
     grid-column:span 2 ;
-    /* background-color: #00BB94; */
-   /* border: 4px solid red; */
 }
-/* 
-.whats{
-    position: absolute;
-    bottom: 10px;
-    right: 14px;
-} */
+
 footer{
     height: 4pc;
     margin-top: 18%;
@@ -742,4 +625,36 @@ footer{
 footer p{
     font-size: 20px;
     font-family: var(--font-heading);
+}
+
+/* ===== MELHORIAS (para o backend e telemovel) ===== */
+
+/* 1. Menu lateral no telemovel: o botao ☰ passa a abrir/fechar a sidebar */
+.menu-toggle{ display: none; }
+/*
+@media (max-width: 900px){
+    .menu-toggle{ display: block; }
+
+    .sidebar{
+        position: fixed;
+        top: 0;
+        left: -260px;
+        width: 240px;
+        height: 100vh;
+        z-index: 20;
+        transition: left 0.3s ease;
+        box-shadow: 4px 0 16px rgba(0,0,0,0.2);
+    }
+
+    .sidebar.aberto{ left: 0; }
+
+    .layout{ flex-direction: column; }
+    main{ margin: 0 1%; }
+    .cards-resumo{ grid-template-columns: repeat(2,1fr); }
+}*/
+
+@media (max-width: 560px){
+    .cards-resumo{ grid-template-columns: 1fr; }
+    .acoes{ flex-direction: column; align-items: stretch; }
+    .campo-pesquisa{ width: 100%; }
 }

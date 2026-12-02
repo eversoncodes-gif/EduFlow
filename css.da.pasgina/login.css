@@ -31,11 +31,12 @@ body{
     margin: 0;
     padding: 0;
     line-height: 1.7;
+    min-height: 100vh;
     
 }
 
 .login-data{
-    margin-top: 45%;
+    margin-top: 0;
     /* border: solid 3px white; */
     /* box-shadow: -2px 3px 6px var(--fundo); */
     display: flex;
@@ -56,6 +57,7 @@ width: 100%;
  
 /* border: 3px solid red; */
 }
+
 input{
     height: 2rem;
     background: var(--card);
