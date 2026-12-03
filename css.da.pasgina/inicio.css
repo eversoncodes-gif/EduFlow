@@ -32,6 +32,19 @@ body{
     line-height: 1.8;
     font-family: var(--font-main); 
 }
+
+.toogle{
+    border: 3px solid red;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    font-family: var(--font-main);
+}
+.nav-bar{
+    border: 4px solid grey;
+    display: none;
+}
 .topo{
     position: fixed;
     top: 0;
